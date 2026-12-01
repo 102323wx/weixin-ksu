@@ -1,0 +1,74 @@
+name: Build 唯心 (manager + kernel module)
+
+on:
+  workflow_dispatch:
+    inputs:
+      kmi:
+        description: 'KMI（内核版本接口）'
+        required: true
+        default: 'android15-6.6'
+        type: choice
+        options:
+          - android12-5.10
+          - android13-5.10
+          - android13-5.15
+          - android14-5.15
+          - android14-6.1
+          - android15-6.6
+          - android16-6.12
+          - android17-6.18
+
+env:
+  PKG: com.weixin.mask
+  APP_NAME: 唯心
+  SIG_SIZE: '0x02ea'
+  SIG_HASH: '33b78d12b1c6bb273c12f478aec4db7180e3ab058aa78de1d651903295a5dd6c'
+
+jobs:
+  manager:
+    name: 编译管理器 APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 还原签名密钥
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > weixin.jks
+          ls -l weixin.jks
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: 编译
+        working-directory: manager
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease \
+            -PKSU_PACKAGE_NAME="$PKG" \
+            -PKSU_NAME="$APP_NAME" \
+            -PKEYSTORE_FILE="$GITHUB_WORKSPACE/weixin.jks" \
+            -PKEYSTORE_PASSWORD="$KS_PASS" \
+            -PKEY_ALIAS="$KEY_ALIAS" \
+            -PKEY_PASSWORD="$KEY_PASS"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weixin-manager-apk
+          path: manager/app/build/outputs/apk/release/*.apk
+
+  kernel:
+    name: 编译内核模块
+    uses: ./.github/workflows/ddk-lkm.yml
+    with:
+      kmi: ${{ inputs.kmi }}
+      package_name: com.weixin.mask
+      expected_size: '0x02ea'
+      expected_hash: '33b78d12b1c6bb273c12f478aec4db7180e3ab058aa78de1d651903295a5dd6c'
