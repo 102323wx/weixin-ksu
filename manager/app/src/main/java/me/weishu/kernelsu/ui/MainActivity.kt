@@ -120,7 +120,62 @@ class MainActivity : ComponentActivity() {
 
 
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
+
+    private fun showLockScreen(sp: android.content.SharedPreferences) {
+        val density = resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+        val root = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setBackgroundColor(android.graphics.Color.WHITE)
+            gravity = android.view.Gravity.CENTER
+            setPadding(dp(28), dp(28), dp(28), dp(28))
+        }
+        root.addView(android.widget.TextView(this).apply {
+            text = "wixi"
+            textSize = 30f
+            setTextColor(android.graphics.Color.parseColor("#101828"))
+            gravity = android.view.Gravity.CENTER
+        })
+        root.addView(android.widget.TextView(this).apply {
+            text = "输入卡密才能打开"
+            textSize = 13f
+            setTextColor(android.graphics.Color.parseColor("#98A2B3"))
+            gravity = android.view.Gravity.CENTER
+            setPadding(0, dp(8), 0, dp(20))
+        })
+        val input = android.widget.EditText(this).apply {
+            hint = "卡密"
+            textSize = 15f
+            setSingleLine()
+        }
+        root.addView(input, android.widget.LinearLayout.LayoutParams(-1, -2))
+        val btn = android.widget.Button(this).apply {
+            text = "进入"
+            textSize = 15f
+            setTextColor(android.graphics.Color.WHITE)
+            setBackgroundColor(android.graphics.Color.parseColor("#1677FF"))
+        }
+        val lp = android.widget.LinearLayout.LayoutParams(-1, dp(48))
+        lp.topMargin = dp(14)
+        root.addView(btn, lp)
+        btn.setOnClickListener {
+            if (input.text.toString().trim() == "唯心永远的神") {
+                sp.edit().putBoolean("unlocked", true).apply()
+                recreate()
+            } else {
+                android.widget.Toast.makeText(this, "卡密不对", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+        setContentView(root)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        val lockPrefs = getSharedPreferences("wixi_lock", MODE_PRIVATE)
+        if (!lockPrefs.getBoolean("unlocked", false)) {
+            super.onCreate(savedInstanceState)
+            showLockScreen(lockPrefs)
+            return
+        }
         val splashScreen = installSplashScreen()
         splashStartedAt = SystemClock.uptimeMillis()
         super.onCreate(savedInstanceState)
