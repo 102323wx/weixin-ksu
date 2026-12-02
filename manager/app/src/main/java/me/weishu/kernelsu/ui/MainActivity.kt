@@ -153,6 +153,13 @@ class MainActivity : ComponentActivity() {
             setSingleLine()
         }
         root.addView(input, android.widget.LinearLayout.LayoutParams(-1, -2))
+        val remember = android.widget.CheckBox(this).apply {
+            text = "下次自动登录"
+            textSize = 13f
+            setTextColor(android.graphics.Color.parseColor("#475467"))
+            setPadding(0, dp(8), 0, 0)
+        }
+        root.addView(remember)
         val btn = android.widget.Button(this).apply {
             text = "进入"
             textSize = 15f
@@ -165,6 +172,9 @@ class MainActivity : ComponentActivity() {
         btn.setOnClickListener {
             if (input.text.toString().trim() == "唯心永远的神") {
                 lockUnlocked = true
+                if (remember.isChecked) {
+                    getSharedPreferences("wixi_lock", MODE_PRIVATE).edit().putBoolean("unlocked", true).apply()
+                }
                 recreate()
             } else {
                 android.widget.Toast.makeText(this, "卡密不对", android.widget.Toast.LENGTH_SHORT).show()
@@ -174,7 +184,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (!lockUnlocked) {
+        val lockPrefs = getSharedPreferences("wixi_lock", MODE_PRIVATE)
+        if (!lockUnlocked && !lockPrefs.getBoolean("unlocked", false)) {
             super.onCreate(savedInstanceState)
             showLockScreen()
             return
