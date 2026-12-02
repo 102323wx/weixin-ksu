@@ -11,7 +11,7 @@
     <string name="home_unsupported_reason">wixi only supports GKI kernels now, but you can patch the image for GKI devices.</string>
     <string name="home_device_model">Missing you, silly</string>
     <string name="home_kernel">Kernel version</string>
-    <string name="home_manager_version">Manager version</string>
+    <string name="home_manager_version">I love you Xuxu</string>
     <string name="home_fingerprint">Fingerprint</string>
     <string name="home_selinux_status">SELinux status</string>
     <string name="selinux_status_disabled">Disabled</string>
@@ -102,7 +102,7 @@
     <string name="reboot_to_apply">Reboot to take effect</string>
     <string name="module_magisk_conflict">Modules are unavailable due to a conflict with Magisk!</string>
     <string name="home_learn_kernelsu">About Qiqi</string>
-    <string name="home_learn_kernelsu_url">https://102323wx.github.io/weixin-ksu/</string>
+    <string name="home_learn_kernelsu_url">https://github.com/102323wx/weixin-ksu</string>
     <string name="home_click_to_learn_kernelsu">Tap to hear what Qiqi has to say.</string>
     <string name="home_support_title">Support Us</string>
     <string name="home_support_content">wixi is, and always will be, free, and open source. However, you can show us that you care by making a donation.</string>
