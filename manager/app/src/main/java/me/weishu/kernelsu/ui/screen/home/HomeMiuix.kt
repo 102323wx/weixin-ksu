@@ -119,6 +119,7 @@ fun HomePagerMiuix(
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,
+                alpha = 0.18f,
             )
             LazyColumn(
                 modifier = Modifier
