@@ -552,7 +552,7 @@ private fun InfoCard(
                 InfoText(
                     icon = Icons.Filled.DeveloperBoard,
                     title = stringResource(R.string.home_kernel),
-                    content = systemInfo.kernelVersion,
+                    content = systemInfo.kernelVersion.substringBefore("-"),
                 )
                 InfoText(
                     icon = Icons.Filled.Smartphone,
