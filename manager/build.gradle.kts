@@ -12,7 +12,7 @@ extra["androidBuildToolsVersion"] = "37.0.0"
 extra["androidCompileNdkVersion"] = libs.versions.ndk.get()
 extra["androidSourceCompatibility"] = JavaVersion.VERSION_21
 extra["androidTargetCompatibility"] = JavaVersion.VERSION_21
-extra["managerVersionCode"] = 32730
+extra["managerVersionCode"] = 32731
 extra["managerVersionName"] = "3.3.1-weixin"
 
 fun getGitCommitCount(): Int {
