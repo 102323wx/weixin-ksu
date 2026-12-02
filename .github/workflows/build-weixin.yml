@@ -19,7 +19,7 @@ on:
           - android17-6.18
 
 env:
-  PKG: com.weixin.mask
+  PKG: com.wixi.mask
   APP_NAME: 唯心
   SIG_SIZE: '0x02ea'
   SIG_HASH: '33b78d12b1c6bb273c12f478aec4db7180e3ab058aa78de1d651903295a5dd6c'
@@ -69,6 +69,6 @@ jobs:
     uses: ./.github/workflows/ddk-lkm.yml
     with:
       kmi: ${{ inputs.kmi }}
-      package_name: com.weixin.mask
+      package_name: com.wixi.mask
       expected_size: '0x02ea'
       expected_hash: '33b78d12b1c6bb273c12f478aec4db7180e3ab058aa78de1d651903295a5dd6c'
