@@ -88,7 +88,7 @@
     <string name="safe_mode_module_disabled">处于安全模式下，禁止安装模块</string>
     <string name="reboot_to_apply">重启生效</string>
     <string name="module_magisk_conflict">因与 Magisk 有冲突，所有模块不可用！</string>
-    <string name="home_learn_kernelsu">关于琪琪</string>
+    <string name="home_learn_kernelsu">关于 wixi</string>
     <string name="home_learn_kernelsu_url">https://github.com/102323wx/weixin-ksu</string>
     <string name="home_click_to_learn_kernelsu">点进来，听听琪琪想说的话</string>
     <string name="home_support_title">支持开发</string>
