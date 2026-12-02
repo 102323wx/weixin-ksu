@@ -20,7 +20,7 @@ on:
 
 env:
   PKG: com.wixi.mask
-  APP_NAME: 唯心
+  APP_NAME: wixi
   SIG_SIZE: '0x02ea'
   SIG_HASH: '33b78d12b1c6bb273c12f478aec4db7180e3ab058aa78de1d651903295a5dd6c'
 
