@@ -12,7 +12,7 @@ extra["androidBuildToolsVersion"] = "37.0.0"
 extra["androidCompileNdkVersion"] = libs.versions.ndk.get()
 extra["androidSourceCompatibility"] = JavaVersion.VERSION_21
 extra["androidTargetCompatibility"] = JavaVersion.VERSION_21
-extra["managerVersionCode"] = 32741
+extra["managerVersionCode"] = 32743
 extra["managerVersionName"] = "3.3.1-wixi"
 
 fun getGitCommitCount(): Int {
