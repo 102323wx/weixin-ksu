@@ -544,7 +544,15 @@ private fun InfoCard(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp)) {
+            Box {
+                Image(
+                    painter = painterResource(id = R.drawable.bg_duck),
+                    contentDescription = null,
+                    modifier = Modifier.matchParentSize(),
+                    contentScale = ContentScale.Crop,
+                    alpha = 0.35f,
+                )
+                Column(modifier = Modifier.padding(16.dp)) {
                 InfoText(
                     icon = Icons.Filled.Tag,
                     title = stringResource(R.string.home_manager_version),
@@ -566,9 +574,18 @@ private fun InfoCard(
                     content = systemInfo.fingerprint,
                     bottomPadding = 0.dp,
                 )
+                }
             }
         }
         Card(modifier = Modifier.fillMaxWidth()) {
+            Box {
+                Image(
+                    painter = painterResource(id = R.drawable.bg_burger),
+                    contentDescription = null,
+                    modifier = Modifier.matchParentSize(),
+                    contentScale = ContentScale.Crop,
+                    alpha = 0.30f,
+                )
             Column(modifier = Modifier.padding(16.dp)) {
                 InfoText(
                     icon = Icons.Filled.Security,
@@ -581,6 +598,7 @@ private fun InfoCard(
                     content = seccompDisplay,
                     bottomPadding = 0.dp,
                 )
+            }
             }
         }
     }
