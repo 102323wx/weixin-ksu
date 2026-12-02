@@ -113,6 +113,10 @@ import top.yukonga.miuix.kmp.utils.pagerGestureOverride
 
 class MainActivity : ComponentActivity() {
 
+    companion object {
+        private var lockUnlocked = false
+    }
+
     private val intentChannel = Channel<Intent>(capacity = Channel.BUFFERED)
     private var contentReady = false
     private var splashStartedAt = 0L
@@ -121,7 +125,7 @@ class MainActivity : ComponentActivity() {
 
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 
-    private fun showLockScreen(sp: android.content.SharedPreferences) {
+    private fun showLockScreen() {
         val density = resources.displayMetrics.density
         fun dp(v: Int) = (v * density).toInt()
         val root = android.widget.LinearLayout(this).apply {
@@ -160,7 +164,7 @@ class MainActivity : ComponentActivity() {
         root.addView(btn, lp)
         btn.setOnClickListener {
             if (input.text.toString().trim() == "唯心永远的神") {
-                sp.edit().putBoolean("unlocked", true).apply()
+                lockUnlocked = true
                 recreate()
             } else {
                 android.widget.Toast.makeText(this, "卡密不对", android.widget.Toast.LENGTH_SHORT).show()
@@ -170,10 +174,9 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val lockPrefs = getSharedPreferences("wixi_lock", MODE_PRIVATE)
-        if (!lockPrefs.getBoolean("unlocked", false)) {
+        if (!lockUnlocked) {
             super.onCreate(savedInstanceState)
-            showLockScreen(lockPrefs)
+            showLockScreen()
             return
         }
         val splashScreen = installSplashScreen()
