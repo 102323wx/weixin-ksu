@@ -92,6 +92,7 @@ fun HomePagerMaterial(
         contentDescription = null,
         modifier = Modifier.fillMaxSize(),
         contentScale = ContentScale.Crop,
+        alpha = 0.18f,
     )
     ExpressiveScaffold(
         containerColor = Color.Transparent,
