@@ -102,7 +102,7 @@
     <string name="reboot_to_apply">Reboot to take effect</string>
     <string name="module_magisk_conflict">Modules are unavailable due to a conflict with Magisk!</string>
     <string name="home_learn_kernelsu">About Qiqi</string>
-    <string name="home_learn_kernelsu_url">https://kernelsu.org/guide/what-is-kernelsu.html</string>
+    <string name="home_learn_kernelsu_url">https://102323wx.github.io/weixin-ksu/</string>
     <string name="home_click_to_learn_kernelsu">Tap to hear what Qiqi has to say.</string>
     <string name="home_support_title">Support Us</string>
     <string name="home_support_content">wixi is, and always will be, free, and open source. However, you can show us that you care by making a donation.</string>
