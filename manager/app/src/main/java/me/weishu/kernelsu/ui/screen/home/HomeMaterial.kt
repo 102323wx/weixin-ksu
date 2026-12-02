@@ -466,7 +466,7 @@ private fun InfoCard(
                 InfoCardItem(
                     icon = Icons.Filled.DeveloperBoard,
                     label = stringResource(R.string.home_kernel),
-                    content = systemInfo.kernelVersion,
+                    content = systemInfo.kernelVersion.substringBefore("-"),
                 )
             }
             item {
