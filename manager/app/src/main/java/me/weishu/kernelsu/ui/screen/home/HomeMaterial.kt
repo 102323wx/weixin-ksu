@@ -5,7 +5,11 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,6 +60,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -81,7 +87,15 @@ fun HomePagerMaterial(
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
 
+    Box(modifier = Modifier.fillMaxSize()) {
+    Image(
+        painter = painterResource(id = R.drawable.home_bg),
+        contentDescription = null,
+        modifier = Modifier.fillMaxSize(),
+        contentScale = ContentScale.Crop,
+    )
     ExpressiveScaffold(
+        containerColor = Color.Transparent,
         topBar = { TopBar(scrollBehavior = scrollBehavior) },
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
     ) { innerPadding ->
@@ -142,6 +156,7 @@ fun HomePagerMaterial(
                 )
             )
         }
+    }
     }
 }
 
@@ -254,8 +269,8 @@ private fun StatusCard(
 
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            color = containerColor,
-            contentColor = contentColor,
+            color = Color.Transparent,
+            contentColor = Color(0xFF1B1B1B),
             shape = MaterialTheme.shapes.large,
             onClick = {
                 if (!state.isLateLoadMode) {
@@ -263,6 +278,13 @@ private fun StatusCard(
                 }
             }
         ) {
+            Box {
+            Image(
+                painter = painterResource(id = R.drawable.card_bg),
+                contentDescription = null,
+                modifier = Modifier.matchParentSize(),
+                contentScale = ContentScale.Crop,
+            )
             ListItem(
                 modifier = Modifier,
                 leadingContent = {
@@ -290,10 +312,10 @@ private fun StatusCard(
                 verticalAlignment = Alignment.CenterVertically,
                 colors = ListItemDefaults.colors(
                     containerColor = Color.Transparent,
-                    contentColor = contentColor,
-                    leadingContentColor = contentColor,
-                    trailingContentColor = contentColor,
-                    supportingContentColor = contentColor.copy(alpha = 0.7f)
+                    contentColor = Color(0xFF1B1B1B),
+                    leadingContentColor = Color(0xFF1B1B1B),
+                    trailingContentColor = Color(0xFF1B1B1B),
+                    supportingContentColor = Color(0xFF1B1B1B).copy(alpha = 0.7f)
                 ),
                 elevation = ListItemDefaults.elevation(),
                 content = {
@@ -321,6 +343,7 @@ private fun StatusCard(
                     }
                 },
             )
+            }
         }
     }
 }
