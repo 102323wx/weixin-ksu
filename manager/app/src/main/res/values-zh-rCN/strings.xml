@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home">主页</string>
-    <string name="home_not_installed">未安装</string>
+    <string name="home_not_installed">快点让我来陪你</string>
     <string name="home_click_to_install">点击安装</string>
     <string name="home_working">琪琪陪着你</string>
     <string name="home_working_version">版本：%s</string>
