@@ -29,7 +29,7 @@ jobs:
     name: 编译管理器 APK
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: 还原签名密钥
         env:
@@ -38,7 +38,7 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > weixin.jks
           ls -l weixin.jks
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -59,7 +59,7 @@ jobs:
             -PKEY_ALIAS="$KEY_ALIAS" \
             -PKEY_PASSWORD="$KEY_PASS"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: weixin-manager-apk
           path: manager/app/build/outputs/apk/release/*.apk
